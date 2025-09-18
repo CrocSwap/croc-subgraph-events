@@ -652,13 +652,13 @@ export function handleColdPathProtocolCmdEvent(event: CrocColdProtocolCmd): void
 // Infers the end-user caller based on whether an EOA directly called the CrocSwap contract
 // or if the call was made to an external router contract.
 function inferOwner (transaction: ethereum.Transaction): Address {
-  const CROC_ADDR_PREFIX = "0xaaaaaaa"
+  const FRENLY_DEX_ADDR = "0x6d1d12aDa6ccd3EE394eE685E86719DEa3DE6275"
   const toAddr = transaction.to
   const fromAddr = transaction.from
 
   if (toAddr === null) { 
     return fromAddr
-  } else if (toAddr.toHexString().toLowerCase().startsWith(CROC_ADDR_PREFIX)) {
+  } else if (toAddr.toHexString().toLowerCase() === FRENLY_DEX_ADDR.toLowerCase()) {
     return fromAddr
   } else {
     return toAddr
